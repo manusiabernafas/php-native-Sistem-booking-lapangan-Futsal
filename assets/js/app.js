@@ -1,3 +1,12 @@
+const navToggle = document.querySelector('.nav-toggle');
+if (navToggle) {
+    const nav = document.getElementById('nav-links');
+    navToggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(open));
+    });
+}
+
 // Konfirmasi untuk tombol/form berbahaya
 document.querySelectorAll('[data-confirm]').forEach(function (el) {
     el.addEventListener('submit', function (ev) {

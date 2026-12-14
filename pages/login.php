@@ -19,7 +19,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masuk · <?= e(setting()['nama_usaha'] ?? 'Booking Futsal') ?></title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <meta name="theme-color" content="#B8E3FF">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 <div class="login-page">
@@ -30,12 +34,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p><?= e(setting()['nama_usaha'] ?? 'Booking Futsal') ?></p>
         <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
         <div class="field">
-            <label>Username</label>
-            <input type="text" name="username" required autofocus value="<?= e($_POST['username'] ?? '') ?>">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" autocomplete="username" required autofocus value="<?= e($_POST['username'] ?? '') ?>">
         </div>
         <div class="field">
-            <label>Password</label>
-            <input type="password" name="password" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
         </div>
         <button class="btn btn-primary btn-block">Masuk</button>
         <p style="margin:16px 0 0;text-align:center"><a href="<?= url('publik') ?>">Lihat jadwal lapangan (tanpa login)</a></p>
